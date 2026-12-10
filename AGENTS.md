@@ -19,3 +19,7 @@ ADK CLI passed. Registry registration is explicit.
 Prisma native ingress commits the last utterance and uses speech_start for interruption. Both generations passed real REST, WebSocket and batch tests.
 
 Timbre REST, SSE and WebSocket returned non-silent audio with both generations. Live egress marks a phrase spoken only after completion.
+
+A native CascadeLive runner processed two recorded turns, executed a tool, and
+retained its result. A separate Hindi session interrupted active output and
+received a follow-up response. Browser chat and the CLI produced real replies.
