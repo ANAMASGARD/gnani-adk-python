@@ -34,3 +34,11 @@ root_agent = Agent(
 ```sh
 adk run assistant
 ```
+
+## Documentation
+
+- [Voice agents, tools and speech APIs](https://github.com/ANAMASGARD/gnani-adk-python/blob/main/docs/guide.md) · [Runnable examples](https://github.com/ANAMASGARD/gnani-adk-python/tree/main/examples)
+- [Gnani API reference](https://docs.gnani.ai/) · [Google ADK CascadeLive](https://adk.dev/live/architectures/cascade/)
+- [Compatibility and validation](https://github.com/ANAMASGARD/gnani-adk-python/blob/main/docs/validation.md) · [PyPI](https://pypi.org/project/gnani-adk/)
+
+This is an independent integration. Google's native cascade interface is experimental.
