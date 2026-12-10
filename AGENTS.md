@@ -17,3 +17,5 @@ Live ADK streaming, function execution, multi-turn history, schema output and th
 ADK CLI passed. Registry registration is explicit.
 
 Prisma native ingress commits the last utterance and uses speech_start for interruption. Both generations passed real REST, WebSocket and batch tests.
+
+Timbre REST, SSE and WebSocket returned non-silent audio with both generations. Live egress marks a phrase spoken only after completion.
