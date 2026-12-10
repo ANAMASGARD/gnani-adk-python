@@ -1,0 +1,11 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.*_cache/
+dist/
+.adk/
+.coverage
+build/

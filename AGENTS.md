@@ -1,0 +1,13 @@
+# Gnani ADK for Python
+
+Implement Gnani Evon, Prisma and Timbre through Google ADK's public model and live
+speech interfaces. Use the official Gnani SDK for supported speech transports.
+Keep async operations cancellable and API keys out of source, logs and artifacts.
+Use uv, Ruff, mypy and pytest. Live tests must be explicitly enabled.
+Build and exercise both a wheel and a source distribution before publishing.
+
+## Progress
+
+The GitHub repository was empty. PyPI lists google-adk 2.16.0 and gnani-vachana
+0.12.0. The gnani-adk project endpoint returned 404 before implementation.
+Provider contracts and package compatibility are being checked.
