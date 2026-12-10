@@ -10,9 +10,11 @@ Use `Gnani()` as an ADK model. It defaults to Evon v3.5 with reasoning disabled 
 from google.adk.agents import Agent
 from gnani_adk import Gnani
 
+
 def lookup(item: str) -> str:
     """Look up the reference for an item."""
     return {"tea": "KITE-739"}.get(item.lower(), "unknown")
+
 
 agent = Agent(name="clerk", model=Gnani(), tools=[lookup])
 ```
