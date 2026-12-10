@@ -11,3 +11,7 @@ Build and exercise both a wheel and a source distribution before publishing.
 The GitHub repository was empty. PyPI lists google-adk 2.16.0 and gnani-vachana
 0.12.0. The gnani-adk project endpoint returned 404 before implementation.
 Provider contracts and package compatibility are being checked.
+
+Evon uses ADK's public OpenAILlm adapter with Gnani's authenticated async client.
+Live ADK streaming, function execution, multi-turn history, schema output and the
+ADK CLI passed. Registry registration is explicit.
