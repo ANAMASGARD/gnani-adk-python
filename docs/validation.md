@@ -1,0 +1,44 @@
+# Validation
+
+The release targets CPython 3.11–3.14 and pins google-adk 2.16.0 and gnani-vachana 0.12.0. Checks below used Linux and synthetic speech or Gnani's public English sample. No physical microphone or speaker was tested.
+
+| Model | Live verification |
+| --- | --- |
+| Evon v3.5 | ADK chat, streamed deltas, tool call and result, multi-turn recall, structured JSON, CLI and browser chat |
+| Prisma v2.5 and v3.0 | REST and realtime transcription of a known recording, and completed batch jobs with matching transcripts |
+| Timbre v2.5 and v3.0 | REST WAV, SSE audio chunks, WebSocket audio and native egress PCM |
+| Native CascadeLive | Recorded two-turn English tool call and follow-up. Hindi speech interrupted playback and the same session responded to the new utterance. |
+
+One English run produced its first final transcript at 2.72 seconds and its first reply audio at 4.74 seconds from the beginning of input playback. These are observations for one recording, not latency guarantees. Prisma does not report interim hypotheses. ADK controls playback history and interruption timing.
+
+The documented presigned batch creation endpoint returned HTTP 404 on this account before issuing an upload URL. Ordinary multipart and public HTTPS batch inputs worked. Large presigned uploads could only be tested offline. The package does not retry billable job creation. Other cloud storage configurations, every individual voice and every supported language were not exercised.
+
+## Consumer environments
+
+Independent temporary projects installed the built wheel, found its type marker and ran a native ADK cascade text turn against a local HTTP fixture.
+
+| Manager | Tested version |
+| --- | --- |
+| pip | 26.3.1 |
+| uv | 0.13.8 |
+| Poetry | 2.5.3 |
+| PDM | 2.29.8 |
+| Pipenv | 2026.12.6 |
+
+Offline tests passed locally on CPython 3.11.11, 3.12.16, 3.13.1 and 3.14.10. Only Linux was exercised.
+
+## Reproduce
+
+```sh
+uv sync --locked
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src
+uv run pytest -q
+uv build
+uv run twine check --strict dist/*
+scripts/check-install.sh pip dist/*.whl
+scripts/check-install.sh pip dist/*.tar.gz
+```
+
+Use `uv`, `poetry`, `pdm` or `pipenv` in place of `pip` to check those installers. Live tests are opt-in, run serially and use the server-side `GNANI_API_KEY`. Run `uv run pytest --live -m live -q`. CI uses only offline tests. The manually dispatched release workflow uses the GitHub environment `pypi` and PyPI Trusted Publishing.

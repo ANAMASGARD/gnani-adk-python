@@ -1,25 +1,32 @@
-# Gnani ADK for Python
+# Gnani ADK Python
 
-Implement Gnani Evon, Prisma and Timbre through Google ADK's public model and live
-speech interfaces. Use the official Gnani SDK for supported speech transports.
-Keep async operations cancellable and API keys out of source, logs and artifacts.
-Use uv, Ruff, mypy and pytest. Live tests must be explicitly enabled.
-Build and exercise both a wheel and a source distribution before publishing.
+Use the public Google ADK model and speech interfaces. Evon uses ADK's Chat
+Completions adapter and Gnani's authenticated async client. Prisma adapts PCM
+input and Timbre streams PCM output. ADK owns tools, sessions, interruption and
+playback history. Reuse gnani-vachana for synthesis and ordinary batch jobs.
 
-## Progress
+## Engineering and release checks
 
-The GitHub repository was empty. PyPI lists google-adk 2.16.0 and gnani-vachana
-0.12.0. The gnani-adk project endpoint returned 404 before implementation.
-Provider contracts and package compatibility are being checked.
+- Use uv and commit its lockfile. Keep the wheel typed and runtime dependencies explicit.
+- Keep provider credentials on the server. Never check in keys, logs or user audio.
+  Storage uploads must never receive provider authentication.
+- Scope mutable voice state to each session. Close streams on errors and cancellation.
+  Avoid automatic retries for potentially billable operations.
+- Run Ruff, mypy and pytest. Opt into billable API tests with `--live` only.
+- Build a wheel and sdist. Verify clean installs before publishing via the manual
+  Trusted Publishing workflow. Verify the public registry after each release.
 
-Evon uses ADK's public OpenAILlm adapter with Gnani's authenticated async client.
-Live ADK streaming, function execution, multi-turn history, schema output and the
-ADK CLI passed. Registry registration is explicit.
+## Implementation and validation
 
-Prisma native ingress commits the last utterance and uses speech_start for interruption. Both generations passed real REST, WebSocket and batch tests.
-
-Timbre REST, SSE and WebSocket returned non-silent audio with both generations. Live egress marks a phrase spoken only after completion.
-
-A native CascadeLive runner processed two recorded turns, executed a tool, and
-retained its result. A separate Hindi session interrupted active output and
-received a follow-up response. Browser chat and the CLI produced real replies.
+- Evon v3.5 works with native ADK text agents, stream aggregation, explicit
+  registry registration, tool calls, structured output and conversation history.
+- Both Prisma generations passed REST, WebSocket and batch recognition.
+  The provider reports speech onset and final transcripts. Presigned batch
+  creation returned HTTP 404 before issuing a URL.
+- Both Timbre generations passed REST, SSE and WebSocket synthesis. Native
+  egress handles PCM, segment boundaries and cancellation.
+- Native CascadeLive processed recorded multi-turn English and Hindi audio,
+  including a tool round-trip and interruption. ADK CLI and web text chat passed.
+- The wheel ran in pip, uv, Poetry, PDM and Pipenv consumers. The offline suite
+  passed on CPython 3.11–3.14. See [validation](docs/validation.md) for exact
+  versions, commands and limits.
