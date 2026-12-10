@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gnani-adk"
+version = "0.1.0"
+description = "Gnani Evon, Prisma and Timbre providers for Google ADK"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "google-adk[openai]==2.16.0",
+  "gnani-vachana[llm]==0.12.0",
+  "httpx>=0.28,<1",
+  "pydantic>=2,<3",
+  "websockets>=15,<16",
+]
+keywords = ["google-adk", "gnani", "speech-recognition", "speech-synthesis"]
+[project.urls]
+Repository = "https://github.com/ANAMASGARD/gnani-adk-python"
+Documentation = "https://github.com/ANAMASGARD/gnani-adk-python#readme"
+Issues = "https://github.com/ANAMASGARD/gnani-adk-python/issues"
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=1", "ruff", "mypy", "twine", "build"]
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/README.md", "/LICENSE", "/CHANGELOG.md", "/pyproject.toml"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: makes billable Gnani requests (requires --live)"]
+[tool.ruff]
+target-version = "py311"
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "ASYNC"]
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+disallow_untyped_defs = true
+
+# gnani-vachana 0.12.0 includes annotations but does not ship a py.typed marker.
+[[tool.mypy.overrides]]
+module = ["gnani.*"]
+follow_untyped_imports = true
