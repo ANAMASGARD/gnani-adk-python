@@ -15,3 +15,5 @@ Provider contracts and package compatibility are being checked.
 Evon uses ADK's public OpenAILlm adapter with Gnani's authenticated async client.
 Live ADK streaming, function execution, multi-turn history, schema output and the
 ADK CLI passed. Registry registration is explicit.
+
+Prisma native ingress commits the last utterance and uses speech_start for interruption. Both generations passed real REST, WebSocket and batch tests.
