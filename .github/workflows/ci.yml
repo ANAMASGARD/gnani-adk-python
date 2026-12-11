@@ -37,3 +37,6 @@ jobs:
       - run: scripts/check-install.sh ${{ matrix.manager }} dist/*.whl
       - if: matrix.manager == 'pip'
         run: scripts/check-install.sh pip dist/*.tar.gz
+      - name: Check the wheel with Google ADK 2.16.0
+        if: matrix.manager == 'pip'
+        run: uv run --no-project --isolated --python 3.12 --with dist/*.whl --with 'google-adk==2.16.0' python scripts/consumer.py

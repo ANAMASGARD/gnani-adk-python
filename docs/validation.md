@@ -1,6 +1,6 @@
 # Validation
 
-The release targets CPython 3.11–3.14 and pins google-adk 2.16.0 and gnani-vachana 0.12.0. Checks below used Linux and synthetic speech or Gnani's public English sample. No physical microphone or speaker was tested.
+The original 0.1.0 validation used CPython 3.11–3.14, google-adk 2.16.0 and gnani-vachana 0.12.0. Checks below used Linux and synthetic speech or Gnani's public English sample. No physical microphone or speaker was tested.
 
 | Model | Live verification |
 | --- | --- |

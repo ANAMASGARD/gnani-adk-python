@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gnani-adk"
-version = "0.1.0"
+version = "0.1.1"
 description = "Gnani Evon, Prisma and Timbre providers for Google ADK"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 requires-python = ">=3.11,<3.15"
 dependencies = [
-  "google-adk[openai]==2.16.0",
+  "google-adk[openai]>=2.16.0,<=2.16.1",
   "gnani-vachana[llm]==0.12.0",
   "httpx>=0.28,<1",
   "pydantic>=2,<3",
