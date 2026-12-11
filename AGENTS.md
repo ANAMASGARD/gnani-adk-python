@@ -30,3 +30,6 @@ playback history. Reuse gnani-vachana for synthesis and ordinary batch jobs.
 - The wheel ran in pip, uv, Poetry, PDM and Pipenv consumers. The offline suite
   passed on CPython 3.11–3.14. See [validation](docs/validation.md) for exact
   versions, commands and limits.
+- Published [0.1.0 on PyPI](https://pypi.org/project/gnani-adk/0.1.0/) on
+  December 11, 2026. All five installers passed the ADK runner check against
+  the public release. A fresh install also passed live chat and speech checks.

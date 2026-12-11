@@ -9,6 +9,8 @@ The release targets CPython 3.11–3.14 and pins google-adk 2.16.0 and gnani-vac
 | Timbre v2.5 and v3.0 | REST WAV, SSE audio chunks, WebSocket audio and native egress PCM |
 | Native CascadeLive | Recorded two-turn English tool call and follow-up. Hindi speech interrupted playback and the same session responded to the new utterance. |
 
+ADK web also transcribed Gnani's English sample through a virtual microphone and returned PCM audio. Two interleaved user sessions each recalled their own preference.
+
 One English run produced its first final transcript at 2.72 seconds and its first reply audio at 4.74 seconds from the beginning of input playback. These are observations for one recording, not latency guarantees. Prisma does not report interim hypotheses. ADK controls playback history and interruption timing.
 
 The documented presigned batch creation endpoint returned HTTP 404 on this account before issuing an upload URL. Ordinary multipart and public HTTPS batch inputs worked. Large presigned uploads could only be tested offline. The package does not retry billable job creation. Other cloud storage configurations, every individual voice and every supported language were not exercised.
@@ -26,6 +28,16 @@ Independent temporary projects installed the built wheel, found its type marker 
 | Pipenv | 2026.12.6 |
 
 Offline tests passed locally on CPython 3.11.11, 3.12.16, 3.13.1 and 3.14.10. Only Linux was exercised.
+
+## PyPI release 0.1.0
+
+On December 11, 2026, the [release workflow](https://github.com/ANAMASGARD/gnani-adk-python/actions/runs/48721894059) published the wheel and source distribution. Both downloads matched their PyPI SHA-256 digests and contained the same files and file contents as the locally tested builds. The [public project description](https://pypi.org/project/gnani-adk/0.1.0/) displays the README banner above the title.
+
+Fresh pip, uv, Poetry, PDM and Pipenv projects each installed `gnani-adk==0.1.0` from PyPI and passed the ADK runner check. In a separate install, the first Evon response missed the expected word. On a repeat it returned “Mumbai”, and Prisma transcribed Timbre's generated audio as “Hello from Mumbai”.
+
+```sh
+scripts/check-install.sh pip 'gnani-adk==0.1.0'
+```
 
 ## Reproduce
 
