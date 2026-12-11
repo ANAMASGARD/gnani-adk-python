@@ -35,3 +35,7 @@ playback history. Reuse gnani-vachana for synthesis and ordinary batch jobs.
   the public release. A fresh install also passed live chat and speech checks.
 - Release 0.1.1 supports Google ADK 2.16.0 and 2.16.1. The wheel passed all
   11 live tests on 2.16.1 and the consumer smoke test on 2.16.0.
+- Published [0.1.1 on PyPI](https://pypi.org/project/gnani-adk/0.1.1/).
+  A fresh pip install passed ADK CLI chat and recorded voice on 2.16.1.
+  [Validation](docs/validation.md#public-release-verification) records the
+  independent audio transcription and the REST readback limitation.

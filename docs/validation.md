@@ -14,6 +14,14 @@ The ADK artifact tools transcribed and synthesized a session attachment. Native 
 
 Ruff, mypy, all nine offline tests, the wheel and sdist builds, and strict distribution checks passed. Clean pip, uv, Poetry, PDM and Pipenv projects ran the wheel with ADK. Pip also installed the source distribution. An isolated wheel consumer passed with Google ADK 2.16.0.
 
+### Public release verification
+
+On December 11, 2026, the [release workflow](https://github.com/ANAMASGARD/gnani-adk-python/actions/runs/48725731950) published [gnani-adk 0.1.1 to PyPI](https://pypi.org/project/gnani-adk/0.1.1/). The public wheel and source distribution matched their registry SHA-256 digests. Every file in both archives matched its locally tested build.
+
+A fresh pip environment installed `gnani-adk==0.1.1` and `google-adk==2.16.1` from PyPI and passed `pip check`. The README agent answered “Paris” in the ADK CLI. In a separate voice session, Prisma heard “What is the capital of Japan?”, Evon answered, and Timbre returned 1.76 seconds of 24 kHz speech. An offline Whisper transcription of the reply was “The capital of Japan is Tokyo.”
+
+Prisma v3.0 REST transcribed [Gnani’s English sample](https://docs.gnani.ai/audio/samples/en-IN.wav) from the public install. Two requests to transcribe the generated reply WAV received HTTP 403. The second response displayed a Cloudflare block page.
+
 ## Initial release coverage
 
 The original 0.1.0 validation used CPython 3.11–3.14, google-adk 2.16.0 and gnani-vachana 0.12.0. Checks below used Linux and synthetic speech or Gnani's public English sample. No physical microphone or speaker was tested.
