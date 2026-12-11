@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/check-install.sh pip|uv|poetry|pdm|pipenv /absolute/package.whl|gnani-adk==0.1.0
+# Usage: scripts/check-install.sh pip|uv|poetry|pdm|pipenv /absolute/package.whl|gnani-adk==VERSION
 set -euo pipefail
 manager=${1:?missing package manager}
 spec=${2:?missing wheel, sdist or pinned distribution}

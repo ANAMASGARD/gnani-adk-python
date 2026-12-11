@@ -10,6 +10,8 @@ Use [Gnani AI](https://www.gnani.ai/) with [Google ADK for Python](https://adk.d
 pip install gnani-adk
 ```
 
+Requires Python 3.11–3.14. The package installs Google ADK 2.16.1 and also supports 2.16.0.
+
 ## Usage
 
 Get a key from the [Gnani dashboard](https://app.gnani.ai/voice) and set it in your shell.

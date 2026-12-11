@@ -33,3 +33,5 @@ playback history. Reuse gnani-vachana for synthesis and ordinary batch jobs.
 - Published [0.1.0 on PyPI](https://pypi.org/project/gnani-adk/0.1.0/) on
   December 11, 2026. All five installers passed the ADK runner check against
   the public release. A fresh install also passed live chat and speech checks.
+- Release 0.1.1 supports Google ADK 2.16.0 and 2.16.1. The wheel passed all
+  11 live tests on 2.16.1 and the consumer smoke test on 2.16.0.

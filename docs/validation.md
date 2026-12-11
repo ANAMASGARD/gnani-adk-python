@@ -1,6 +1,22 @@
 # Validation
 
-The release targets CPython 3.11–3.14 and pins google-adk 2.16.0 and gnani-vachana 0.12.0. Checks below used Linux and synthetic speech or Gnani's public English sample. No physical microphone or speaker was tested.
+## gnani-adk 0.1.1 with Google ADK 2.16.1
+
+A fresh CPython 3.12 environment installed the release wheel with `google-adk==2.16.1` and `gnani-vachana==0.12.0`. All 11 live tests passed using the Gnani API and the installed ADK runner.
+
+| Service | Live checks |
+| --- | --- |
+| Evon v3.5 | Streamed tool calls, tool results, conversation history and schema-constrained JSON |
+| Prisma v2.5 and v3.0 | REST and WebSocket transcription, public-URL and multipart batch jobs |
+| Timbre v2.5 and v3.0 | REST WAV, SSE audio and native WebSocket PCM |
+
+The ADK artifact tools transcribed and synthesized a session attachment. Native voice passed a two-turn English tool call and a Hindi interruption using recorded speech. The earlier presigned batch limitation is documented below.
+
+Ruff, mypy, all nine offline tests, the wheel and sdist builds, and strict distribution checks passed. Clean pip, uv, Poetry, PDM and Pipenv projects ran the wheel with ADK. Pip also installed the source distribution. An isolated wheel consumer passed with Google ADK 2.16.0.
+
+## Initial release coverage
+
+The original 0.1.0 validation used CPython 3.11–3.14, google-adk 2.16.0 and gnani-vachana 0.12.0. Checks below used Linux and synthetic speech or Gnani's public English sample. No physical microphone or speaker was tested.
 
 | Model | Live verification |
 | --- | --- |
